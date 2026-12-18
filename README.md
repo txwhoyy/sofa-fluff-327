@@ -15,8 +15,9 @@ sideways glance: "What cushion?" The caption counts the evidence for him:
 
 ## How it works
 
-`main.py` draws the whole editorial-cartoon scene programmatically with PIL
-at 2x resolution and downscales to a 1024x1024 PNG:
+`main.py` draws the whole editorial-cartoon scene programmatically with a
+tiny pure-standard-library rasterizer (no PIL, no dependencies at all) and
+encodes the 1024x1024 PNG by hand with zlib/struct:
 
 - the room, crooked sofa portrait, teal sofa with a jagged rip blown open in
   the right back cushion and a second tear in the seat cushion;
@@ -34,7 +35,7 @@ It writes `entry.png` to `$MAKEFUN_OUTPUT_DIR`, or `/output` when unset.
 python3 main.py
 ```
 
-Requires Pillow.
+Requires only Python 3's standard library.
 
 ## Referral
 
